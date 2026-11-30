@@ -706,7 +706,10 @@ const newsKeyword = ref('');
                       }"
                       class="schedule-tab relative p-6 border border-white text-xl text-center cursor-pointer mb-4 bg-[#d9fe68] text-primary-500"
                       :class="activeSchedule.id === tab.id ? 'shadow-[4px_4px_0px_black]' : ''"
+                      role="button"
                       @click="activeSchedule = tab"
+                      @keydown.enter="activeSchedule = tab"
+                      @keydown.space.prevent="activeSchedule = tab"
                     >
                       {{ tab.schedule_name }}
 
@@ -936,8 +939,9 @@ const newsKeyword = ref('');
                   <div class="flex flex-wrap gap-4 mb-6 text-white">
                     <!-- 排序 -->
                     <div class="flex items-center">
-                      <span class="mr-2">排序：</span>
+                      <label for="news-sort" class="mr-2">排序：</label>
                       <select
+                        id="news-sort"
                         v-model="newsSort"
                         class="bg-white border border-primary-500 text-primary-500 px-2 py-1 pr-8 appearance-none"
                       >
@@ -947,8 +951,9 @@ const newsKeyword = ref('');
                     </div>
                     <!-- 時間篩選 -->
                     <div class="flex items-center">
-                      <span class="mr-2">時間：</span>
+                      <label for="news-time-filter" class="mr-2">時間：</label>
                       <select
+                        id="news-time-filter"
                         v-model="newsTimeFilter"
                         class="bg-white border border-primary-500 text-primary-500 px-2 py-1 pr-8 appearance-none"
                       >
@@ -960,7 +965,9 @@ const newsKeyword = ref('');
                     </div>
                     <!-- 關鍵字搜尋 -->
                     <div class="flex items-center flex-1">
+                      <label for="news-keyword" class="sr-only">搜尋關鍵字</label>
                       <input
+                        id="news-keyword"
                         v-model="newsKeyword"
                         type="text"
                         placeholder="搜尋關鍵字..."

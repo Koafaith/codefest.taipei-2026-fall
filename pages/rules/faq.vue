@@ -40,7 +40,10 @@ const activeTab = ref(0);
           index > 0 ? 'border-l border-white' : '',
           activeTab === index ? 'bg-[#d9fe68] text-primary-500 font-bold' : 'text-primary-500',
         ]"
+        role="button"
         @click="activeTab = index"
+        @keydown.enter="activeTab = index"
+        @keydown.space.prevent="activeTab = index"
       >
         {{ item.type }}
       </div>
